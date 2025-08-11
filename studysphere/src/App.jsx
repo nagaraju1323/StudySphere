@@ -1,10 +1,12 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+
 // import Footer from './components/Footer'; // Assuming you have a Footer component
 import Home from './pages/Home';
-import Dashboard from './pages/Dashboard';
+import Quiz from './pages/Quiz';
 import News from './pages/News';
-import Profile from './pages/Profile';
+import Profile from './pages/Profile'; // Assuming you have a Profile component
+import EditProfile from './pages/EditProfile';
 
 
 import Gate from './courses/gate/Gate';
@@ -13,6 +15,7 @@ import Ece from './courses/gate/Ece'; // Assuming you have an Ece component
 import Mec from './courses/gate/Mec'; // Assuming you have a Mec component
 import Civil from './courses/gate/Civil'; // Assuming you have a Civil component
 import Eee from './courses/gate/Eee';
+import Aiml from './courses/gate/Aiml';
 
 import JEE_MAIN from './courses/Jee_main/JEE_MAIN'; // Assuming you have an Eee component
 import Physics from './courses/Jee_main/Physics';
@@ -36,9 +39,10 @@ function App() {
       <div className="page-content" style={{ paddingTop: '80px' }}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/quiz" element={<Quiz />} />
           <Route path="/news" element={<News />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/edit-profile" element={<EditProfile />} />
           
          <Route path="/courses/gate" element={<Gate />} />
          <Route path="/courses/gate/Cse" element={<Cse />} />
@@ -46,6 +50,7 @@ function App() {
           <Route path="/courses/gate/Mec" element={<Mec />} />
           <Route path="/courses/gate/Civil" element={<Civil />} /> 
           <Route path="/courses/gate/Eee" element={<Eee />} /> 
+          <Route path="/courses/gate/Aiml" element={<Aiml />} /> {/* Assuming you have an Aiml component */}
 
           <Route path="/courses/Jee_main/" element={<JEE_MAIN/>}/>
           <Route path='/courses/Jee_main/Physics' element={<Physics/>}/>

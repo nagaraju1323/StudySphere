@@ -79,3 +79,26 @@
   border-color: #0ea5e9;
   transform: scale(1.05);
 }
+.nav-links a,
+.nav-links .active {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links .active {
+  border-bottom: 2px solid lightblue;
+}
+
+.nav-links .disabled-link {
+  pointer-events: none;
+  opacity: 0.6;
+}
+.navbar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+

@@ -1,16 +1,29 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import './GAT.css';
+
+const gatTopics = [
+  { name: 'Verbal Ability', icon: '🗣️', path: '/courses/gate/gat/verbal' },
+  { name: 'Quantitative Aptitude', icon: '➕', path: '/courses/gate/gat/quantitative' },
+  { name: 'Logical Reasoning', icon: '🧩', path: '/courses/gate/gat/logical-reasoning' },
+  { name: 'Data Interpretation', icon: '📊', path: '/courses/gate/gat/data-interpretation' },
+  { name: 'Numerical Analysis', icon: '🔢', path: '/courses/gate/gat/numerical-analysis' },
+];
 
 const GAT = () => {
+  const navigate = useNavigate();
+
   return (
-    <div style={{ padding: '2rem' }}>
-      <h2>General Aptitude (GAT)</h2>
-      <ul>
-        <li><Link to="/courses/gate/gat/verbal">🗣️ Verbal Ability</Link></li>
-        <li><Link to="/courses/gate/gat/quantitative">➕ Quantitative Aptitude</Link></li>
-        <li><Link to="/courses/gate/gat/logical-reasoning">🧩 Logical Reasoning</Link></li>
-        <li><Link to="/courses/gate/gat/data-interpretation">📊 Data Interpretation</Link></li>
-        <li><Link to="/courses/gate/gat/numerical-analysis">🔢 Numerical Analysis</Link></li>
-      </ul>
+    <div className="gat-wrapper">
+      <button className="back-button" onClick={() => navigate(-1)}>← Back</button>
+      <h2 className="gat-heading">🧠 General Aptitude (GAT)</h2>
+      <div className="gat-grid">
+        {gatTopics.map((topic) => (
+          <Link to={topic.path} key={topic.name} className="gat-card">
+            <span className="gat-icon">{topic.icon}</span>
+            <h3>{topic.name}</h3>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };
